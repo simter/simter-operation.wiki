@@ -4,9 +4,9 @@
 GET {context-path}/cluster/{cluster}
 ```
 
-Name    | Description
---------|-----------
-cluster | 分组值
+Name    | Require | Description
+--------|---------|-----------
+cluster | True    | 分组值
 
 ### Response
 
