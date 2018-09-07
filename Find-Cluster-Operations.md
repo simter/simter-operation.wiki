@@ -24,7 +24,8 @@ Content-Type : application/json;charset=utf-8
   ...
 ]
 ```
-默认按操作时间逆序排序
+
+返回结果按操作时间逆序排序。
 
 Name             | Type    | Description
 -----------------|---------|-------------
