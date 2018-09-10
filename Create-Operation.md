@@ -27,7 +27,7 @@ target.type      | String  | true    | 操作对象的类型标识，如 "User"
 target.name      | String? | false   | 操作对象的类型名称，如 "用户"，不提供默认为 null
 comment          | String? | false   | 操作的附加说明，如当 type 为审核不通过类型时，此值可以用来记录审核意见
 result           | String? | false   | 操作的结果，如当 type 为审核不通过类型时，通过此值来区分不同的不通过方式，例如 "错别字"、"分析错误" 等
-cluster          | String  | false   | 分组，用于将某些操作归在一起进行分组，例如要将同一单事故的的报案操作、登记操作、报告操作等归为一组，可以设置 cluster=accident-{CASE_ID}
+cluster          | String? | false   | 分组，用于将某些操作归在一起进行分组，例如要将同一单事故的的报案操作、登记操作、报告操作等归为一组，可以设置 cluster=accident-{CASE_ID}
 fields           | []?     | false   | 当 type 为修改类型的操作时使用（如 modification），记录更新字段的详细信息
 fields/id        | String  | true    | 字段的标识符，如 "name"
 fields/name      | String  | false   | 字段的描述名，如 "名称"，不提供则默认为 "fields/id" 的值
