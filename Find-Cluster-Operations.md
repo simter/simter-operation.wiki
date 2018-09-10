@@ -16,8 +16,9 @@ Content-Type : application/json;charset=utf-8
 
 [
   {
-    id, time, type, title, operatorId, operatorName, 
-    targetId, targetType, targetName, comment, result, cluster,
+    id, time, type, title, comment, result, cluster,
+    operator : {id, name}, 
+    target : {id, type, name}, 
     fields : [{id, name, type, oldValue, newValue}, ...],
     attachments : [{id, name, ext, size}, ...]
   },
@@ -33,11 +34,11 @@ id               | String  |
 time             | String  | 操作时间，格式为 "yyyy-MM-dd HH:mm"
 type             | String  | 操作类型，如 "Creation"、"Modification"、"Deletion"
 title            | String  | 操作简述，如 "创建新用户"
-operatorId       | String  | 操作人 ID，如 "XiaoMing"
-operatorName     | String  | 操作人姓名，如 "小明"
-targetId         | String  | 操作对象的 ID， 如 "admin"
-targetType       | String  | 操作对象的类型标识，如 "User"
-targetName       | String? | 操作对象的类型名称，如 "用户"
+operator.id      | String  | 操作人 ID，如 "XiaoMing"
+operator.name    | String  | 操作人姓名，如 "小明"
+target.id        | String  | 操作对象的 ID， 如 "admin"
+target.type      | String  | 操作对象的类型标识，如 "User"
+target.name      | String? | 操作对象的类型名称，如 "用户"
 comment          | String  | 操作的附加说明，如当 type 为审核不通过类型时，此值可以用来记录审核意见
 result           | String? | 操作的结果，如当 type 为审核不通过类型时，通过此值来区分不同的不通过方式，例如 "错别字"、"分析错误" 等
 cluster          | String  | 分组，用于将某些操作归在一起进行分组，例如要将同一单事故的的报案操作、登记操作、报告操作等归为一组，可以设置 cluster=accident-{CASE_ID}
